@@ -3,127 +3,210 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin | OLCC/TTLC Survey Responses</title>
+<title>OLCC/TTLC Alumni Feedback and Impact Survey | Oropo Visionary Coaching Co.</title>
 <link rel="icon" type="image/png" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0A1435;--navy2:#16286B;--gold:#E8C50B;--gold-d:#B8960B;--bg:#F3F4F9;--ink:#1B2240;--mut:#5C6385;--line:#DDE0EE}
+:root{--navy:#0A1435;--navy2:#16286B;--gold:#E8C50B;--gold-d:#B8960B;--bg:#F3F4F9;--ink:#1B2240;--mut:#5C6385;--line:#DDE0EE;--err:#C62828}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Poppins',system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(135deg,var(--navy),var(--navy2));border-bottom:5px solid var(--gold);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-header img{height:46px;background:#fff;border-radius:9px;padding:5px 10px}
-header span{color:var(--gold);font-weight:600}
-.wrap{max-width:1200px;margin:0 auto;padding:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
-#login{max-width:380px;margin:60px auto;text-align:center;border-top:6px solid var(--gold)}
-input,button{font:inherit}
-input[type=password],input[type=search]{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;margin:8px 0}
-button{padding:10px 18px;border:0;border-radius:10px;background:var(--gold);color:var(--navy);font-weight:700;cursor:pointer}
-button.alt{background:var(--navy);color:var(--gold)}
-#app{display:none}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.stat{background:var(--navy);color:#fff;border-radius:12px;padding:14px;border-left:5px solid var(--gold)}
-.stat b{display:block;font-size:1.6rem;color:var(--gold)}.stat small{opacity:.85}
-table{border-collapse:collapse;width:100%;font-size:.88rem}
-th{background:var(--navy);color:var(--gold);text-align:left;padding:9px 10px}
-td{padding:9px 10px;border-bottom:1px solid var(--line)}
-tr.r:hover{background:#FFF9D6;cursor:pointer}
-.sc{overflow-x:auto}
-.bars td:first-child{width:46%}
-.bw{height:10px;background:var(--line);border-radius:8px;overflow:hidden;margin:3px 0}
-.bw i{display:block;height:100%}
-.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tools input{flex:1;min-width:200px;margin:0}
-#modal{position:fixed;inset:0;background:rgba(10,20,53,.7);display:none;align-items:center;justify-content:center;padding:14px;z-index:9}
-#modal .box{background:#fff;border-radius:14px;max-width:760px;width:100%;max-height:90vh;overflow:auto;padding:20px;border-top:6px solid var(--gold)}
-.kv{padding:8px 0;border-bottom:1px dashed var(--line)}.kv b{display:block;color:var(--navy);font-size:.82rem}
-#err{color:#C62828;min-height:20px}
+body{margin:0;font-family:'Poppins',system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));border-bottom:5px solid var(--gold);padding:22px 16px;text-align:center}
+header img{height:70px;max-width:90%;background:#fff;border-radius:12px;padding:8px 14px}
+.wrap{max-width:820px;margin:0 auto;padding:18px 14px 60px}
+.prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-d));transition:width .3s}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:16px 0;box-shadow:0 2px 8px rgba(10,20,53,.05)}
+.intro{border-top:6px solid var(--gold)}
+h1{font-size:1.35rem;margin:0 0 4px;color:var(--navy)}
+h2{margin:30px 0 6px;font-size:1.05rem;color:var(--navy);background:var(--navy);color:#fff;padding:11px 16px;border-radius:10px;border-left:6px solid var(--gold)}
+.note{color:var(--mut);font-size:.88rem;margin:4px 0 10px}
+.q{font-weight:600;color:var(--navy);margin-bottom:8px}
+.q em{color:var(--err);font-style:normal}.q small{font-weight:400;color:var(--mut)}
+input[type=text],select,textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:100px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold-d);box-shadow:0 0 0 3px rgba(232,197,11,.3)}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer}
+.opt:hover{border-color:var(--gold-d)}
+.opt input{margin-top:5px;accent-color:var(--navy);width:17px;height:17px;flex:none}
+.opt:has(input:checked){background:#FFF9D6;border-color:var(--gold-d)}
+.other{margin-top:6px;display:none}
+.scale{background:#FFF9D6;border-left:4px solid var(--gold);padding:10px 14px;border-radius:8px;font-size:.88rem;margin-bottom:14px}
+.row{padding:12px 0;border-top:1px dashed var(--line)}
+.row:first-of-type{border-top:0}
+.row b{display:block;font-weight:500;margin-bottom:8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{cursor:pointer}
+.pills input{position:absolute;opacity:0;pointer-events:none}
+.pills span{display:inline-block;min-width:46px;text-align:center;padding:8px 13px;border:1.5px solid var(--line);border-radius:30px;font-size:.88rem}
+.pills label:hover span{border-color:var(--gold-d)}
+.pills input:checked+span{background:var(--navy);color:var(--gold);border-color:var(--navy);font-weight:600}
+.pills input:focus-visible+span{box-shadow:0 0 0 3px rgba(232,197,11,.5)}
+.lin{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.lin small{color:var(--mut);font-size:.78rem;max-width:70px}
+.err{border-color:var(--err)!important}
+.msg{display:none;color:var(--err);font-size:.85rem;margin-top:6px}
+.card.bad{border-color:var(--err)}.card.bad .msg{display:block}
+button.go{width:100%;padding:15px;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:1.05rem;background:var(--gold);color:var(--navy);cursor:pointer;box-shadow:0 4px 0 var(--gold-d)}
+button.go:hover{filter:brightness(1.05)}button.go:disabled{opacity:.6}
+#loader,#done{position:fixed;inset:0;background:rgba(10,20,53,.94);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:50;color:#fff;text-align:center;padding:24px}
+#loader img{width:96px;animation:roll 1.4s linear infinite}
+@keyframes roll{to{transform:rotate(360deg)}}
+#done .box{background:#fff;color:var(--ink);border-radius:18px;padding:32px 26px;max-width:460px;border-top:8px solid var(--gold)}
+#done h3{color:var(--navy);margin:10px 0 6px;font-size:1.4rem}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--navy);color:var(--gold);font-size:2rem;display:inline-flex;align-items:center;justify-content:center}
+.tag{color:var(--gold-d);font-weight:600;font-style:italic;margin-top:14px}
+footer{text-align:center;color:var(--mut);font-size:.82rem;margin-top:24px}
 /* ---- responsive additions ---- */
-input[type=password],input[type=search]{font-size:16px}
-@media(max-width:700px){
- header{justify-content:center;text-align:center;padding:12px}header img{height:40px}
- .wrap{padding:10px}.card{padding:14px}#login{margin:30px auto}
- .stats{grid-template-columns:1fr 1fr}.stat b{font-size:1.3rem}
- .tools button{flex:1}
- .sc thead{display:none}
- .sc table,.sc tbody,.sc tr.r,.sc td{display:block;width:100%}
- .sc tr.r{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:8px 12px}
- .sc td{border:0;padding:3px 0}
- .sc td::before{content:attr(data-l) ": ";font-weight:600;color:var(--navy)}
- .bars,.bars tbody,.bars tr,.bars td{display:block;width:100%!important}
- .bars tr{padding:8px 0;border-bottom:1px solid var(--line)}.bars td{border:0;padding:2px 0}
- #modal .box{padding:16px}
+img{max-width:100%}
+body{overflow-x:hidden}
+input[type=text],select,textarea{font-size:16px}
+@media(max-width:600px){
+ header{padding:16px 10px}header img{height:54px}
+ .wrap{padding:10px 10px 50px}.card{padding:16px 14px;margin:12px 0}
+ h1{font-size:1.15rem}h2{font-size:.92rem;padding:10px 12px;margin:24px 0 6px}
+ .opt{padding:10px}
+ .pills{gap:6px}.pills span{min-width:42px;padding:8px 11px;font-size:.85rem}
+ .lin{flex-wrap:wrap;justify-content:center}
+ .lin .pills{order:-1;width:100%;justify-content:center;margin-bottom:6px}
+ .lin small{max-width:none;flex:1}
+ button.go{font-size:1rem;padding:14px}
+ #done .box{padding:24px 18px}#done h3{font-size:1.2rem}
 }
+@media(min-width:1100px){.wrap{max-width:900px}}
 </style>
 </head>
 <body>
-<header><img src="logo.png" alt="Oropo"><span>Survey Admin</span></header>
+<header><img src="logo.png" alt="Oropo Visionary Coaching Co."></header>
 <div class="wrap">
-<div class="card" id="login"><h3 style="color:var(--navy)">Admin Login</h3><input type="password" id="pw" placeholder="Enter password"><div id="err"></div><button id="lb">View Responses</button></div>
+<div class="prog"><div class="bar"><i id="pb"></i></div></div>
 
-<div id="app">
-<div class="card"><div class="stats" id="stats"></div></div>
-<div class="card"><h3 style="margin-top:0;color:var(--navy)">Average competence: Before vs Now</h3><table class="bars" id="gain"></table></div>
-<div class="card">
-<div class="tools"><input type="search" id="q" placeholder="Search name, state, cohort, comments…"><button class="alt" id="rf">Refresh</button><button id="csv">Download CSV</button></div>
-<div class="sc"><table><thead><tr><th>Date</th><th>Name</th><th>State</th><th>Cohort</th><th>Overall</th><th>Recommend</th><th>Alumni</th></tr></thead><tbody id="tb"></tbody></table></div>
-<p id="cnt" style="color:var(--mut);font-size:.85rem"></p></div>
-</div></div>
-<div id="modal"><div class="box"><div id="mb"></div><button class="alt" onclick="document.getElementById('modal').style.display='none'" style="margin-top:14px">Close</button></div></div>
+<div class="card intro">
+<h1>OLCC/TTLC Alumni Feedback and Impact Survey</h1>
+<div class="note" style="font-weight:600;color:var(--gold-d)">Oropo Visionary Coaching Co.</div>
+<p>Dear Alumni,</p>
+<p>You may remember our programme as the Online Leadership Coaching Course (OLCC), now known as TeachTomorrow Leadership Coaching (TTLC).</p>
+<p>We would love to hear about your experience and how the programme has influenced you as an educator and leader.</p>
+<p>This short survey will help us assess your learning, evaluate the modules and understand how you have applied the lessons. Your honest feedback will help us improve the course.</p>
+</div>
+
+<form id="f" novalidate>
+<h2>SECTION A: PARTICIPANT INFORMATION</h2>
+<div class="card" data-k="name"><div class="q">1. What is your name? <small>(Optional)</small></div><input type="text" name="name" autocomplete="name"></div>
+<div class="card" data-k="state"><div class="q">2. State of residence at the time of attending the course <em>*</em></div><select name="state" id="state"><option value="">Select state…</option></select><div class="msg">Please select an option.</div></div>
+<div class="card" data-k="cohort"><div class="q">3. Which OLCC/TTLC cohort did you attend? <em>*</em> <small>(Tick all that apply.)</small></div><div id="cohort"></div><input type="text" class="other" id="cohortOther" placeholder="Please specify"><div class="msg">Please tick at least one cohort.</div></div>
+
+<h2>SECTION B: YOUR LEARNING GAINS</h2>
+<div class="card"><div class="scale"><b>Instructions:</b> Looking back, assess your competence before participating in the course and compare it with your current competence.<br>Scale: 1 – Very Low · 2 – Low · 3 – Moderate · 4 – High · 5 – Very High</div>
+<div class="q">4. Looking back, how would you rate your competence BEFORE OLCC/TTLC in the following areas? <em>*</em></div><div class="grid" id="g_before"></div><div class="msg">Please rate every row.</div></div>
+<div class="card"><div class="q">5. How would you rate your CURRENT competence in the same areas? <em>*</em></div><div class="grid" id="g_now"></div><div class="msg">Please rate every row.</div></div>
+
+<h2>SECTION C: MODULE EVALUATION</h2>
+<div class="card"><div class="scale"><b>Instructions:</b> Please rate the modules based on your experience during the course.<br>Scale: 1 – Poor · 2 – Fair · 3 – Good · 4 – Very Good · 5 – Excellent</div>
+<div class="q">6. How would you rate the different learning sessions and activities during the course? <em>*</em></div><div class="grid" id="g_mod"></div><div class="msg">Please rate every row.</div></div>
+<div class="card" data-k="mostValuable"><div class="q">7. Which module or activity was most valuable to you, and what was the most important lesson you gained from it? <em>*</em></div><textarea name="mostValuable"></textarea><div class="msg">This field is required.</div></div>
+
+<h2>SECTION D: APPLICATION AND IMPACT</h2>
+<div class="card" data-k="applied"><div class="q">8. Have you applied anything you learned from the course in your professional or personal life? <em>*</em></div><div class="radios" data-n="applied" data-o="Yes, significantly.|Yes, to some extent.|Not yet, but I intend to.|No."></div><div class="msg">Please select an option.</div></div>
+<div class="card" data-k="doneDifferently"><div class="q">9. Briefly describe one thing you have done differently since attending the course. <em>*</em></div><textarea name="doneDifferently"></textarea><div class="msg">This field is required.</div></div>
+<div class="card" data-k="challenge"><div class="q">10. What has been your greatest challenge in applying the lessons from the course? <em>*</em> <small>(Tick all that apply.)</small></div><div id="challenge"></div><input type="text" class="other" id="challengeOther" placeholder="Please specify"><div class="msg">Please tick at least one option.</div></div>
+<div class="card" data-k="shared"><div class="q">11. Have you shared any of the knowledge or skills you gained from the course with other educators? <em>*</em></div><div class="radios" data-n="shared" data-o="Yes, formally.|Yes, informally.|Not yet, but I intend to.|No."></div><div class="msg">Please select an option.</div></div>
+
+<h2>SECTION E: OVERALL FEEDBACK</h2>
+<div class="card" data-k="overall"><div class="q">12. Overall, how would you rate your OLCC/TTLC experience? <em>*</em></div><div class="lin"><small>1 – Lowest</small><div class="pills" id="overall"></div><small style="text-align:right">5 – Highest</small></div><div class="msg">Please select a rating.</div></div>
+<div class="card" data-k="improve"><div class="q">13. What would you like us to improve in the course? <em>*</em></div><textarea name="improve"></textarea><div class="msg">This field is required.</div></div>
+<div class="card" data-k="topics"><div class="q">14. What additional topics would you like included in future editions of the course? <em>*</em></div><textarea name="topics"></textarea><div class="msg">This field is required.</div></div>
+<div class="card" data-k="recommend"><div class="q">15. Would you recommend the course to another educator? <em>*</em></div><div class="radios" data-n="recommend" data-o="Definitely.|Probably.|Not sure.|Probably not.|Definitely not."></div><div class="msg">Please select an option.</div></div>
+<div class="card" data-k="alumni"><div class="q">16. Would you be interested in joining the alumni network for continued learning and professional development? <em>*</em></div><div class="radios" data-n="alumni" data-o="Yes.|No.|Maybe."></div><div class="msg">Please select an option.</div></div>
+
+<button class="go" id="sub" type="submit">Submit Survey</button>
+</form>
+<footer>© Oropo Visionary Coaching Co. · Raising leaders who raise leaders.</footer>
+</div>
+
+<div id="loader"><img src="icon.png" alt=""><p style="margin-top:18px">Submitting your feedback…</p></div>
+<div id="done"><div class="box"><div class="tick">✓</div><h3>Thank you for your submission</h3>
+<p>You have successfully submitted. Your feedback has been sent to Oropo Visionary Coaching Co.</p>
+<p>Thank you for being part of the OLCC/TTLC journey. Your feedback will help us strengthen the programme and develop more effective, confident and empowered educators.</p>
+<div class="tag">Raising leaders who raise leaders.</div></div></div>
 
 <script>
-// ====== SAME APPS SCRIPT WEB APP URL AS index.html ======
+// ====== PASTE YOUR DEPLOYED APPS SCRIPT WEB APP URL HERE ======
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyilxL8_Lz2mTIX8LXpwOCGUD4XkyZF5ocwW8pLomqdbsUKEEI1MJIh5AIa0sHjCb0l/exec";
-const COMP=["Self-leadership and personal wellbeing","Leadership and influencing others","Effective communication","Recognising and avoiding leadership pitfalls","Flexible classroom management","Understanding and using AI in education"];
-const MODS=["Self-Leadership and Mental Wellbeing","Leading Watchers/Leadership cycle","Double-Edged Leadership / Leadership Styles","Leading with Your Words / Communication","Leadership Pits / Abuse of Power","Flexible Classroom – AI in Education","Picture/Video Talk","Group discussions/Breakout/Role Play"];
-const LABEL={Timestamp:"Submitted",name:"Name",state:"State of residence",cohort:"Cohort(s)",mostValuable:"Most valuable module/lesson",applied:"Applied learning?",doneDifferently:"Done differently",challenge:"Greatest challenge(s)",shared:"Shared with educators?",overall:"Overall rating (1-5)",improve:"Improve",topics:"Additional topics",recommend:"Recommend?",alumni:"Join alumni network?"};
-COMP.forEach((c,i)=>{LABEL["before"+(i+1)]="Before: "+c;LABEL["now"+(i+1)]="Now: "+c});
-MODS.forEach((m,i)=>LABEL["mod"+(i+1)]="Module: "+m);
-let PW="",DATA=[];
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
-const nums=k=>DATA.map(r=>parseFloat(r[k])).filter(n=>!isNaN(n));
 
-async function load(){
-  $("#err").textContent="";
-  if(SCRIPT_URL.indexOf("PASTE_")===0){$("#err").textContent="SCRIPT_URL in admin.html has not been set. Paste your Apps Script Web App URL (ends with /exec).";return;}
-  try{
-    const r=await fetch(SCRIPT_URL+"?action=list&key="+encodeURIComponent(PW));
-    const j=await r.json(); if(!j.ok) throw new Error(j.error);
-    DATA=j.rows; $("#login").style.display="none"; $("#app").style.display="block"; render();
-  }catch(e){
-    $("#err").textContent=
-      e.message==="Wrong password" ? "Wrong password." :
-      e instanceof SyntaxError ? "The script returned a web page, not data. Redeploy the Web app with 'Who has access: Anyone' (New version) and use the /exec URL." :
-      e instanceof TypeError ? "Could not reach the script. Check the URL ends with /exec, access is set to Anyone, and you are online." :
-      "Script error: "+e.message;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const STATES = ["Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","FCT (Abuja)","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara","Outside Nigeria"];
+const COHORTS = ["July 2022 – Virtual","October 2022 – Virtual","July 2023 – In-person","August 2023 – In-person","October 2023 – Virtual","Other (please specify)"];
+const CHAL = ["Limited time/workload.","Inadequate resources.","Limited institutional support.","Difficulty translating learning into practice.","Limited access to technology.","No significant challenges.","Other (please specify)."];
+const COMP = ["Self-leadership and personal wellbeing.","Leadership and influencing others.","Effective communication.","Recognising and avoiding leadership pitfalls.","Flexible classroom management.","Understanding and using AI in education."];
+const MODS = ["Self-Leadership and Mental Wellbeing.","Leading Watchers/Leadership cycle.","Double-Edged Leadership / Leadership Styles.","Leading with Your Words / Communication.","Leadership Pits / Abuse of Power.","Flexible Classroom – AI in Education.","Picture/Video Talk","Group discussions/Breakout sessions/Role Play"];
+const N5 = ["1","2","3","4","5"], N7 = [...N5,"Cannot recall","Not applicable"];
+
+$("#state").insertAdjacentHTML("beforeend", STATES.map(s=>`<option>${s}</option>`).join(""));
+const checks = (id,list,name) => $(id).innerHTML = list.map(o=>`<label class="opt"><input type="checkbox" name="${name}" value="${o}"><span>${o}</span></label>`).join("");
+checks("#cohort",COHORTS,"cohort"); checks("#challenge",CHAL,"challenge");
+$$(".radios").forEach(d=>d.innerHTML=d.dataset.o.split("|").map(o=>`<label class="opt"><input type="radio" name="${d.dataset.n}" value="${o}"><span>${o}</span></label>`).join(""));
+const pills = (name,vals)=>vals.map(v=>`<label><input type="radio" name="${name}" value="${v}"><span>${v}</span></label>`).join("");
+const grid = (id,pre,rows,cols)=>$(id).innerHTML=rows.map((r,i)=>`<div class="row"><b>${r}</b><div class="pills">${pills(pre+(i+1),cols)}</div></div>`).join("");
+grid("#g_before","before",COMP,N5); grid("#g_now","now",COMP,N5); grid("#g_mod","mod",MODS,N7);
+$("#overall").innerHTML = pills("overall",N5);
+
+// "Other" boxes
+const otherToggle=(listId,boxId,match)=>$(listId).addEventListener("change",()=>{
+  const on=$$(`${listId} input`).some(i=>i.checked&&i.value.startsWith(match));
+  $(boxId).style.display=on?"block":"none"; if(!on)$(boxId).value="";});
+otherToggle("#cohort","#cohortOther","Other"); otherToggle("#challenge","#challengeOther","Other");
+
+// progress
+function progress(){
+  const keys=["state","cohort","mostValuable","applied","doneDifferently","challenge","shared","overall","improve","topics","recommend","alumni"];
+  let done=keys.filter(k=>valid(k)).length;
+  done+= ["before","now"].filter(p=>COMP.every((_,i)=>$(`input[name=${p}${i+1}]:checked`))).length;
+  done+= MODS.every((_,i)=>$(`input[name=mod${i+1}]:checked`))?1:0;
+  $("#pb").style.width=Math.round(done/15*100)+"%";
+}
+const val=n=>($(`[name=${n}]`)||{}).value?.trim()||"";
+const sel=n=>$$(`input[name=${n}]:checked`).map(i=>i.value);
+function valid(k){
+  switch(k){
+    case "cohort": return sel("cohort").length&&(!sel("cohort").some(v=>v.startsWith("Other"))||$("#cohortOther").value.trim());
+    case "challenge": return sel("challenge").length&&(!sel("challenge").some(v=>v.startsWith("Other"))||$("#challengeOther").value.trim());
+    case "applied": case "shared": case "overall": case "recommend": case "alumni": return sel(k).length>0;
+    default: return !!val(k);
   }
 }
-$("#lb").onclick=()=>{PW=$("#pw").value;load()};
-$("#pw").onkeydown=e=>{if(e.key==="Enter")$("#lb").click()};
-$("#rf").onclick=load; $("#q").oninput=table;
+document.addEventListener("input",progress);document.addEventListener("change",progress);
 
-function render(){
-  const ov=nums("overall"), rec=DATA.filter(r=>/^(Definitely|Probably)\.$/.test(r.recommend)).length, al=DATA.filter(r=>r.alumni==="Yes.").length;
-  $("#stats").innerHTML=[["Responses",DATA.length],["Avg overall rating",ov.length?avg(ov).toFixed(2)+" / 5":"–"],["Would recommend",DATA.length?Math.round(rec/DATA.length*100)+"%":"–"],["Want alumni network",DATA.length?Math.round(al/DATA.length*100)+"%":"–"]].map(([a,b])=>`<div class="stat"><b>${b}</b><small>${a}</small></div>`).join("");
-  $("#gain").innerHTML=COMP.map((c,i)=>{const b=avg(nums("before"+(i+1))),n=avg(nums("now"+(i+1)));
-    return `<tr><td>${c}</td><td><div class="bw"><i style="width:${b/5*100}%;background:#9AA3C7"></i></div><div class="bw"><i style="width:${n/5*100}%;background:var(--gold-d)"></i></div></td><td style="white-space:nowrap">${b.toFixed(1)} → <b>${n.toFixed(1)}</b></td></tr>`}).join("")+`<tr><td colspan="3" style="font-size:.8rem;color:var(--mut)">Grey = before · Gold = now</td></tr>`;
-  table();
-}
-function table(){
-  const q=$("#q").value.toLowerCase();
-  const rows=DATA.filter(r=>!q||Object.values(r).join(" ").toLowerCase().includes(q));
-  $("#tb").innerHTML=rows.map(r=>`<tr class="r" data-i="${DATA.indexOf(r)}"><td data-l="Date">${esc(new Date(r.Timestamp).toLocaleDateString())}</td><td data-l="Name">${esc(r.name||"Anonymous")}</td><td data-l="State">${esc(r.state)}</td><td data-l="Cohort">${esc(r.cohort)}</td><td data-l="Overall">${esc(r.overall)}</td><td data-l="Recommend">${esc(r.recommend)}</td><td data-l="Alumni">${esc(r.alumni)}</td></tr>`).join("");
-  $("#cnt").textContent=rows.length+" of "+DATA.length+" responses";
-  document.querySelectorAll("tr.r").forEach(tr=>tr.onclick=()=>{const r=DATA[tr.dataset.i];
-    $("#mb").innerHTML="<h3 style='color:var(--navy);margin-top:0'>"+esc(r.name||"Anonymous")+"</h3>"+Object.keys(LABEL).map(k=>`<div class="kv"><b>${esc(LABEL[k])}</b>${k==="Timestamp"?esc(new Date(r[k]).toLocaleString()):esc(r[k])||"–"}</div>`).join("");
-    $("#modal").style.display="flex";});
-}
-$("#csv").onclick=()=>{
-  const keys=Object.keys(LABEL), q=s=>'"'+String(s??"").replace(/"/g,'""')+'"';
-  const csv=[keys.map(k=>q(LABEL[k])).join(",")].concat(DATA.map(r=>keys.map(k=>q(r[k])).join(","))).join("\n");
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download="OLCC-TTLC-survey-responses.csv";a.click();
-};
+$("#f").addEventListener("submit",async e=>{
+  e.preventDefault();
+  $$(".card.bad").forEach(c=>c.classList.remove("bad"));
+  let first=null; const bad=el=>{el.classList.add("bad");first=first||el;};
+  ["state","cohort","mostValuable","applied","doneDifferently","challenge","shared","overall","improve","topics","recommend","alumni"].forEach(k=>{
+    if(!valid(k)) bad($(`.card[data-k=${k}]`));});
+  [["before",COMP,"#g_before"],["now",COMP,"#g_now"],["mod",MODS,"#g_mod"]].forEach(([p,rows,id])=>{
+    if(!rows.every((_,i)=>$(`input[name=${p}${i+1}]:checked`))) bad($(id).closest(".card"));});
+  if(first){first.scrollIntoView({behavior:"smooth",block:"center"});return;}
+
+  const d={name:val("name"),state:val("state"),
+    cohort:sel("cohort").map(v=>v.startsWith("Other")?"Other: "+$("#cohortOther").value.trim():v).join("; "),
+    mostValuable:val("mostValuable"),applied:sel("applied")[0],doneDifferently:val("doneDifferently"),
+    challenge:sel("challenge").map(v=>v.startsWith("Other")?"Other: "+$("#challengeOther").value.trim():v).join("; "),
+    shared:sel("shared")[0],overall:sel("overall")[0],improve:val("improve"),topics:val("topics"),
+    recommend:sel("recommend")[0],alumni:sel("alumni")[0]};
+  COMP.forEach((_,i)=>{d["before"+(i+1)]=sel("before"+(i+1))[0];d["now"+(i+1)]=sel("now"+(i+1))[0];});
+  MODS.forEach((_,i)=>d["mod"+(i+1)]=sel("mod"+(i+1))[0]);
+
+  $("#sub").disabled=true; $("#loader").style.display="flex";
+  try{
+    const r=await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)});
+    const j=await r.json(); if(!j.ok) throw new Error(j.error||"Failed");
+    $("#loader").style.display="none"; $("#done").style.display="flex";
+  }catch(err){
+    $("#loader").style.display="none"; $("#sub").disabled=false;
+    alert("Sorry, your survey could not be submitted. Please check your internet connection and try again.");
+  }
+});
 </script>
 </body>
 </html>
