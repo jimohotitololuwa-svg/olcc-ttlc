@@ -75,52 +75,73 @@ input[type=text],select,textarea{font-size:16px}
  #done .box{padding:24px 18px}#done h3{font-size:1.2rem}
 }
 @media(min-width:1100px){.wrap{max-width:900px}}
+/* ---- step-by-step additions ---- */
+.step{display:none}.step.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.step>h2{margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{background:#FFF9D6;border:1px solid var(--gold);color:var(--navy);padding:5px 12px;border-radius:30px;font-size:.8rem;font-weight:500}
+.steps{display:flex;gap:4px;margin-top:10px}
+.sd{flex:1;text-align:center;font-size:.7rem;color:var(--mut)}
+.sd b{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--line);color:var(--mut);align-items:center;justify-content:center;font-size:.8rem}
+.sd.on b{background:var(--navy);color:var(--gold)}
+.sd.dn{cursor:pointer}.sd.dn b{background:var(--gold);color:var(--navy);font-size:0}.sd.dn b::after{content:"✓";font-size:.85rem}
+.sd small{display:block;margin-top:2px}
+.plabel{text-align:center;font-size:.8rem;color:var(--mut);margin-top:6px;font-weight:500}
+.nav{display:flex;gap:10px;margin-top:22px}
+.nav .go{flex:1;width:auto}
+.bk{background:#fff;border:2px solid var(--navy);color:var(--navy);padding:14px 20px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
+.bk:hover{background:#FFF9D6}
+@media(max-width:600px){.sd small{display:none}.chips span{font-size:.75rem}.bk{padding:14px 14px}}
 </style>
 </head>
 <body>
 <header><img src="logo.png" alt="Oropo Visionary Coaching Co."></header>
 <div class="wrap">
-<div class="prog"><div class="bar"><i id="pb"></i></div></div>
+<div class="prog"><div class="bar"><i id="pb"></i></div><div class="steps" id="steps"></div><div class="plabel" id="plabel"></div></div>
 
-<div class="card intro">
+<form id="f" novalidate>
+<section class="step" data-t="Learning Gains"><div class="card intro">
 <h1>OLCC/TTLC Alumni Feedback and Impact Survey</h1>
 <div class="note" style="font-weight:600;color:var(--gold-d)">Oropo Visionary Coaching Co.</div>
 <p>Dear Alumni,</p>
 <p>You may remember our programme as the Online Leadership Coaching Course (OLCC), now known as TeachTomorrow Leadership Coaching (TTLC).</p>
 <p>We would love to hear about your experience and how the programme has influenced you as an educator and leader.</p>
 <p>This short survey will help us assess your learning, evaluate the modules and understand how you have applied the lessons. Your honest feedback will help us improve the course.</p>
-</div>
-
-<form id="f" novalidate>
-<h2>SECTION A: PARTICIPANT INFORMATION</h2>
-<div class="card" data-k="name"><div class="q">1. What is your name? <small>(Optional)</small></div><input type="text" name="name" autocomplete="name"></div>
-<div class="card" data-k="state"><div class="q">2. State of residence at the time of attending the course <em>*</em></div><select name="state" id="state"><option value="">Select state…</option></select><div class="msg">Please select an option.</div></div>
-<div class="card" data-k="cohort"><div class="q">3. Which OLCC/TTLC cohort did you attend? <em>*</em> <small>(Tick all that apply.)</small></div><div id="cohort"></div><input type="text" class="other" id="cohortOther" placeholder="Please specify"><div class="msg">Please tick at least one cohort.</div></div>
-
-<h2>SECTION B: YOUR LEARNING GAINS</h2>
+<div class="chips"><span>⏱ About 5 minutes</span><span>📝 16 short questions</span><span>👤 Your name is optional</span></div></div><h2>SECTION A: YOUR LEARNING GAINS</h2><p class="note">Let's start with how you have grown. This takes just a minute.</p>
 <div class="card"><div class="scale"><b>Instructions:</b> Looking back, assess your competence before participating in the course and compare it with your current competence.<br>Scale: 1 – Very Low · 2 – Low · 3 – Moderate · 4 – High · 5 – Very High</div>
-<div class="q">4. Looking back, how would you rate your competence BEFORE OLCC/TTLC in the following areas? <em>*</em></div><div class="grid" id="g_before"></div><div class="msg">Please rate every row.</div></div>
-<div class="card"><div class="q">5. How would you rate your CURRENT competence in the same areas? <em>*</em></div><div class="grid" id="g_now"></div><div class="msg">Please rate every row.</div></div>
+<div class="q">1. Looking back, how would you rate your competence BEFORE OLCC/TTLC in the following areas? <em>*</em></div><div class="grid" id="g_before"></div><div class="msg">Please rate every row.</div></div>
+<div class="card"><div class="q">2. How would you rate your CURRENT competence in the same areas? <em>*</em></div><div class="grid" id="g_now"></div><div class="msg">Please rate every row.</div></div>
 
-<h2>SECTION C: MODULE EVALUATION</h2>
+</section>
+<section class="step" data-t="About You"><h2>SECTION B: PARTICIPANT INFORMATION</h2><p class="note">Tell us a little about yourself.</p>
+<div class="card" data-k="name"><div class="q">3. What is your name? <small>(Optional)</small></div><input type="text" name="name" autocomplete="name"></div>
+<div class="card" data-k="state"><div class="q">4. State of residence at the time of attending the course <em>*</em></div><select name="state" id="state"><option value="">Select state…</option></select><div class="msg">Please select an option.</div></div>
+<div class="card" data-k="cohort"><div class="q">5. Which OLCC/TTLC cohort did you attend? <em>*</em> <small>(Tick all that apply.)</small></div><div id="cohort"></div><input type="text" class="other" id="cohortOther" placeholder="Please specify"><div class="msg">Please tick at least one cohort.</div></div>
+
+</section>
+<section class="step" data-t="Modules"><h2>SECTION C: MODULE EVALUATION</h2><p class="note">Now tell us what you thought of the sessions.</p>
 <div class="card"><div class="scale"><b>Instructions:</b> Please rate the modules based on your experience during the course.<br>Scale: 1 – Poor · 2 – Fair · 3 – Good · 4 – Very Good · 5 – Excellent</div>
 <div class="q">6. How would you rate the different learning sessions and activities during the course? <em>*</em></div><div class="grid" id="g_mod"></div><div class="msg">Please rate every row.</div></div>
 <div class="card" data-k="mostValuable"><div class="q">7. Which module or activity was most valuable to you, and what was the most important lesson you gained from it? <em>*</em></div><textarea name="mostValuable"></textarea><div class="msg">This field is required.</div></div>
 
-<h2>SECTION D: APPLICATION AND IMPACT</h2>
+</section>
+<section class="step" data-t="Impact"><h2>SECTION D: APPLICATION AND IMPACT</h2><p class="note">How has the course shown up in your work and life?</p>
 <div class="card" data-k="applied"><div class="q">8. Have you applied anything you learned from the course in your professional or personal life? <em>*</em></div><div class="radios" data-n="applied" data-o="Yes, significantly.|Yes, to some extent.|Not yet, but I intend to.|No."></div><div class="msg">Please select an option.</div></div>
 <div class="card" data-k="doneDifferently"><div class="q">9. Briefly describe one thing you have done differently since attending the course. <em>*</em></div><textarea name="doneDifferently"></textarea><div class="msg">This field is required.</div></div>
 <div class="card" data-k="challenge"><div class="q">10. What has been your greatest challenge in applying the lessons from the course? <em>*</em> <small>(Tick all that apply.)</small></div><div id="challenge"></div><input type="text" class="other" id="challengeOther" placeholder="Please specify"><div class="msg">Please tick at least one option.</div></div>
 <div class="card" data-k="shared"><div class="q">11. Have you shared any of the knowledge or skills you gained from the course with other educators? <em>*</em></div><div class="radios" data-n="shared" data-o="Yes, formally.|Yes, informally.|Not yet, but I intend to.|No."></div><div class="msg">Please select an option.</div></div>
 
-<h2>SECTION E: OVERALL FEEDBACK</h2>
+</section>
+<section class="step" data-t="Feedback"><h2>SECTION E: OVERALL FEEDBACK</h2><p class="note">Final stretch. Your suggestions shape the next cohort.</p>
 <div class="card" data-k="overall"><div class="q">12. Overall, how would you rate your OLCC/TTLC experience? <em>*</em></div><div class="lin"><small>1 – Lowest</small><div class="pills" id="overall"></div><small style="text-align:right">5 – Highest</small></div><div class="msg">Please select a rating.</div></div>
 <div class="card" data-k="improve"><div class="q">13. What would you like us to improve in the course? <em>*</em></div><textarea name="improve"></textarea><div class="msg">This field is required.</div></div>
 <div class="card" data-k="topics"><div class="q">14. What additional topics would you like included in future editions of the course? <em>*</em></div><textarea name="topics"></textarea><div class="msg">This field is required.</div></div>
 <div class="card" data-k="recommend"><div class="q">15. Would you recommend the course to another educator? <em>*</em></div><div class="radios" data-n="recommend" data-o="Definitely.|Probably.|Not sure.|Probably not.|Definitely not."></div><div class="msg">Please select an option.</div></div>
 <div class="card" data-k="alumni"><div class="q">16. Would you be interested in joining the alumni network for continued learning and professional development? <em>*</em></div><div class="radios" data-n="alumni" data-o="Yes.|No.|Maybe."></div><div class="msg">Please select an option.</div></div>
 
-<button class="go" id="sub" type="submit">Submit Survey</button>
+</section>
+<div class="nav"><button type="button" class="bk" id="back">← Back</button><button type="button" class="go" id="next">Next →</button><button class="go" id="sub" type="submit" style="display:none">Submit Survey</button></div>
 </form>
 <footer>© Oropo Visionary Coaching Co. · Raising leaders who raise leaders.</footer>
 </div>
@@ -186,7 +207,7 @@ $("#f").addEventListener("submit",async e=>{
     if(!valid(k)) bad($(`.card[data-k=${k}]`));});
   [["before",COMP,"#g_before"],["now",COMP,"#g_now"],["mod",MODS,"#g_mod"]].forEach(([p,rows,id])=>{
     if(!rows.every((_,i)=>$(`input[name=${p}${i+1}]:checked`))) bad($(id).closest(".card"));});
-  if(first){first.scrollIntoView({behavior:"smooth",block:"center"});return;}
+  if(first){goStep(STEP_EL.indexOf(first.closest(".step")));setTimeout(()=>first.scrollIntoView({behavior:"smooth",block:"center"}),150);return;}
 
   const d={name:val("name"),state:val("state"),
     cohort:sel("cohort").map(v=>v.startsWith("Other")?"Other: "+$("#cohortOther").value.trim():v).join("; "),
@@ -207,6 +228,48 @@ $("#f").addEventListener("submit",async e=>{
     alert("Sorry, your survey could not be submitted. Please check your internet connection and try again.");
   }
 });
+// ====== step-by-step navigation ======
+const STEP_EL=$$(".step"), STEP_T=["Learning Gains","About You","Modules","Impact","Feedback"];
+const STEPS=[
+ {k:[],g:[["before",COMP,"#g_before"],["now",COMP,"#g_now"]]},
+ {k:["state","cohort"],g:[]},
+ {k:["mostValuable"],g:[["mod",MODS,"#g_mod"]]},
+ {k:["applied","doneDifferently","challenge","shared"],g:[]},
+ {k:["overall","improve","topics","recommend","alumni"],g:[]}];
+let cur=0;
+$("#steps").innerHTML=STEP_T.map((t,i)=>`<div class="sd" data-i="${i}"><b>${i+1}</b><small>${t}</small></div>`).join("");
+$$(".sd").forEach(d=>d.onclick=()=>{if(+d.dataset.i<cur)goStep(+d.dataset.i)});
+function stepUI(){
+  $$(".sd").forEach((d,i)=>{d.classList.toggle("on",i===cur);d.classList.toggle("dn",i<cur)});
+  const pct=parseInt($("#pb").style.width)||0;
+  $("#plabel").textContent=`Section ${"ABCDE"[cur]} of E · ${STEP_T[cur]} · ${pct}% complete`+(pct>=75&&pct<100?" · Almost there!":"")+(pct===100?" · All done, ready to submit":"");
+}
+function stepCheck(i){
+  let first=null; const bad=el=>{el.classList.add("bad");first=first||el;};
+  STEP_EL[i].querySelectorAll(".card.bad").forEach(c=>c.classList.remove("bad"));
+  STEPS[i].g.forEach(([p,rows,id])=>{if(!rows.every((_,j)=>$(`input[name=${p}${j+1}]:checked`)))bad($(id).closest(".card"));});
+  STEPS[i].k.forEach(k=>{if(!valid(k))bad($(`.card[data-k=${k}]`));});
+  return first;
+}
+function goStep(i){
+  cur=Math.max(0,Math.min(STEP_EL.length-1,i));
+  STEP_EL.forEach((el,j)=>el.classList.toggle("on",j===cur));
+  $("#back").style.visibility=cur?"visible":"hidden";
+  $("#next").style.display=cur<STEP_EL.length-1?"":"none";
+  $("#sub").style.display=cur===STEP_EL.length-1?"":"none";
+  stepUI(); window.scrollTo({top:0,behavior:"smooth"});
+}
+function nextStep(){const f=stepCheck(cur);if(f){f.scrollIntoView({behavior:"smooth",block:"center"});return;}goStep(cur+1);}
+$("#next").onclick=nextStep; $("#back").onclick=()=>goStep(cur-1);
+// Enter key on early steps = Next (not submit)
+$("#f").addEventListener("submit",e=>{if(cur<STEP_EL.length-1){e.preventDefault();e.stopImmediatePropagation();nextStep();}},true);
+// clear red highlight as soon as the person answers; glide to next rating row
+["input","change"].forEach(t=>document.addEventListener(t,e=>{
+  const c=e.target.closest&&e.target.closest(".card");if(c)c.classList.remove("bad");stepUI();}));
+document.addEventListener("change",e=>{
+  const r=e.target.closest&&e.target.closest(".grid .row");
+  if(r&&r.nextElementSibling)setTimeout(()=>r.nextElementSibling.scrollIntoView({behavior:"smooth",block:"center"}),200);});
+goStep(0);
 </script>
 </body>
 </html>
